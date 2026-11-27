@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le mie ore">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Le mie ore</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<style>
+:root{--verde:#0f766e;--verde2:#14b8a6;--chiaro:#f0fdfa;--testo:#1f2937;--grigio:#6b7280;--bordo:#e5e7eb;--rosso:#b91c1c;--notte:#3730a3;--festa:#b45309;--sfondo:#f8fafc}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sfondo);color:var(--testo);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
+header{background:var(--verde);color:#fff;padding:14px 16px calc(14px);padding-top:calc(14px + env(safe-area-inset-top))}
+header h1{margin:0;font-size:21px}
+header .sub{opacity:.85;font-size:14px;margin-top:2px}
+main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--bordo);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:14px;color:var(--grigio)}
+nav button .ic{display:block;font-size:22px}
+nav button.on{color:var(--verde);font-weight:700}
+.card{background:#fff;border:1px solid var(--bordo);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:17px}
+.big{font-size:44px;font-weight:800;text-align:center;letter-spacing:1px}
+.centro{text-align:center}
+.muted{color:var(--grigio);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:19px;font-weight:700;color:#fff;background:var(--verde);margin-top:10px}
+.btn.fine{background:var(--rosso)}
+.btn.sec{background:#fff;color:var(--verde);border:2px solid var(--verde);font-size:16px;padding:12px}
+.btn.piccolo{display:inline-block;width:auto;padding:8px 14px;font-size:15px;margin:4px 4px 0 0}
+label{display:block;font-size:14px;color:var(--grigio);margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:17px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--testo)}
+textarea{min-height:60px}
+.riga2{display:flex;gap:10px}.riga2>div{flex:1}
+.turni{display:flex;gap:6px;flex-wrap:wrap}
+.turni button{flex:1;min-width:70px;border:2px solid var(--bordo);background:#fff;border-radius:10px;padding:10px 4px;font-size:15px}
+.turni button.on{border-color:var(--verde);background:var(--chiaro);font-weight:700}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tot div{background:var(--chiaro);border-radius:10px;padding:10px}
+.tot b{display:block;font-size:22px}
+.tot span{font-size:13px;color:var(--grigio)}
+.mesebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mesebar button{border:0;background:#fff;border:1px solid var(--bordo);border-radius:10px;font-size:22px;width:48px;height:44px}
+.mesebar h2{margin:0;font-size:19px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .gs{font-size:12px;color:var(--grigio);text-align:center}
+.cal .g{background:#fff;border:1px solid var(--bordo);border-radius:8px;min-height:52px;padding:3px;font-size:12px;text-align:center}
+.cal .g .n{font-weight:700;font-size:13px}
+.cal .g.festa .n{color:var(--festa)}
+.cal .g.oggi{border:2px solid var(--verde)}
+.cal .g .h{font-size:12px;font-weight:700;color:var(--verde)}
+.cal .g .t{font-size:11px}
+.cal .g.vuoto{background:transparent;border:0}
+.voce{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bordo);padding:10px 0;gap:8px}
+.voce:last-child{border-bottom:0}
+.voce .d{font-weight:700}
+.voce .x{font-size:14px;color:var(--grigio)}
+.voce .o{font-weight:800;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 6px;background:#e0f2fe;color:#075985;margin-left:4px}
+.tag.N{background:#e0e7ff;color:var(--notte)}.tag.F{background:#fef3c7;color:var(--festa)}
+.tag.ass{background:#fee2e2;color:var(--rosso)}
+.sett{font-size:14px;padding:6px 0;border-bottom:1px dashed var(--bordo);display:flex;justify-content:space-between}
+.avviso{background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;padding:12px;font-size:15px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.nascosto{display:none}
+dialog{border:0;border-radius:16px;padding:16px;width:min(94vw,560px);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titolo">Le mie ore</h1>
+  <div class="sub" id="sottotitolo"></div>
+</header>
+<main>
+
+<!-- OGGI -->
+<section id="v-oggi">
+  <div id="avvisoBackup" class="avviso nascosto"></div>
+  <div class="card centro">
+    <div class="muted" id="oggiData"></div>
+    <div class="big" id="orologio">--:--</div>
+    <div id="statoTurno" class="muted"></div>
+    <div id="sceltaTurno" class="turni" style="margin-top:10px"></div>
+    <select id="oStruttura" style="margin-top:10px"></select>
+    <button class="btn" id="bInizio">▶ Inizio turno</button>
+    <button class="btn fine nascosto" id="bFine">■ Fine turno</button>
+  </div>
+  <div class="card">
+    <h2>Oggi e ieri</h2>
+    <div id="ultime"></div>
+    <button class="btn sec" id="bNuova">＋ Aggiungi o correggi a mano</button>
+  </div>
+  <div class="card">
+    <h2>Questa settimana</h2>
+    <div id="settOggi"></div>
+  </div>
+</section>
+
+<!-- MESE -->
+<section id="v-mese" class="nascosto">
+  <div class="mesebar"><button id="mPrec">‹</button><h2 id="meseNome"></h2><button id="mSucc">›</button></div>
+  <div class="card"><div class="tot" id="totali"></div></div>
+  <div class="card" id="cardStrutture"><h2>Per RSA</h2><div id="perStruttura"></div></div>
+  <div class="card"><div class="cal" id="calendario"></div>
+    <div class="muted" style="margin-top:6px">Tocca un giorno per vedere o aggiungere le ore.</div></div>
+  <div class="card"><h2>Settimane</h2><div id="settimane"></div></div>
+  <div class="card"><h2>Tutte le voci del mese</h2><div id="elenco"></div></div>
+  <div class="card">
+    <h2>Manda o salva il mese</h2>
+    <button class="btn" id="bCondividi">📤 Manda il riepilogo (WhatsApp, mail…)</button>
+    <button class="btn sec" id="bCsv">📄 Scarica il foglio Excel (CSV)</button>
+    <button class="btn sec" id="bStampa">🖨 Stampa o salva in PDF</button>
+  </div>
+</section>
+
+<!-- IMPOSTAZIONI -->
+<section id="v-imp" class="nascosto">
+  <div class="card">
+    <h2>I tuoi dati</h2>
+    <label>Il tuo nome</label><input id="iNome" placeholder="Es. Carmen">
+    <label>Le RSA dove lavori (una per riga)</label><textarea id="iStrutture" placeholder="Es.&#10;RSA Villa Serena&#10;RSA San Giuseppe"></textarea>
+    <label>Ore settimanali da contratto (facoltativo)</label><input id="iOreSett" type="number" step="0.5" min="0" placeholder="Es. 36">
+    <label>Pausa abituale in minuti (si toglie dalle ore)</label><input id="iPausa" type="number" step="5" min="0" placeholder="0">
+    <button class="btn" id="bSalvaImp">Salva</button>
+  </div>
+  <div class="card">
+    <h2>Orari dei turni</h2>
+    <div class="muted">Servono per riempire subito i campi quando aggiungi un turno a mano.</div>
+    <div id="orariTurni"></div>
+    <button class="btn sec" id="bSalvaTurni">Salva gli orari</button>
+  </div>
+  <div class="card">
+    <h2>Copia di sicurezza</h2>
+    <div class="muted">Le ore restano solo su questo telefono. Ogni tanto salva una copia (va nei Download o la mandi a te stessa): se cambi telefono la ricarichi da qui.</div>
+    <button class="btn" id="bBackup">💾 Salva una copia</button>
+    <button class="btn sec" id="bRipristina">📂 Ricarica una copia</button>
+    <input type="file" id="fileRipr" accept=".json,application/json" class="nascosto">
+    <div class="muted" id="ultimoBackup" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2>Come installarla</h2>
+    <div class="muted"><b>Android</b>, in Chrome: menu ⋮ in alto a destra → «Aggiungi a schermata Home» (o «Installa app»).<br><b>iPhone</b>, in Safari: tasto Condividi (quadrato con la freccia) → «Aggiungi alla schermata Home».<br>Poi usa sempre l'icona, anche senza internet: le ore stanno nell'app dell'icona, non nella pagina di Safari o Chrome.</div>
+    <button class="btn sec nascosto" id="bInstalla">Installa l'app</button>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-v="oggi" class="on"><span class="ic">⏱</span>Oggi</button>
+  <button data-v="mese"><span class="ic">📅</span>Mese</button>
+  <button data-v="imp"><span class="ic">⚙</span>Impostazioni</button>
+</nav>
+
+<dialog id="dlg">
+  <h2 id="dlgTit" style="margin:0 0 6px">Ore</h2>
+  <label>Giorno</label><input type="date" id="eData">
+  <label>Cosa</label>
+  <select id="eTipo">
+    <option value="L">Lavoro</option>
+    <option value="FE">Ferie</option>
+    <option value="MA">Malattia</option>
+    <option value="PE">Permesso</option>
+    <option value="RI">Riposo</option>
+    <option value="AL">Altro (corso, riunione…)</option>
+  </select>
+  <div id="bloccoTurno">
+    <label>Turno</label>
+    <div class="turni" id="eTurni"></div>
+  </div>
+  <div id="bloccoStr"><label>RSA</label><select id="eStruttura"></select></div>
+  <div id="bloccoOre">
+    <div class="riga2">
+      <div><label>Entrata</label><input type="time" id="eInizio"></div>
+      <div><label>Uscita</label><input type="time" id="eFine"></div>
+    </div>
+    <div class="riga2">
+      <div><label>Pausa (minuti)</label><input type="number" id="ePausa" min="0" step="5"></div>
+      <div><label>Ore</label><input id="eOre" readonly></div>
+    </div>
+  </div>
+  <div id="bloccoOrePerm" class="nascosto"><label>Ore di permesso</label><input type="number" id="eOrePerm" min="0" step="0.25"></div>
+  <label>Note</label><textarea id="eNote" placeholder="Es. cambio turno con…, doppio turno"></textarea>
+  <button class="btn" id="eSalva">Salva</button>
+  <button class="btn sec" id="eAnnulla">Chiudi</button>
+  <button class="btn fine nascosto" id="eElimina">Elimina</button>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+// ---------- dati ----------
+const CHIAVE = "leMieOre.v1";
+const TURNI = {G:"Giorno",N:"Notte"};
+const TIPI = {L:"Lavoro",FE:"Ferie",MA:"Malattia",PE:"Permesso",RI:"Riposo",AL:"Altro"};
+const ORARI_BASE = {G:["08:00","20:00"],N:["20:00","08:00"]};
+const GIORNI = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+const GIORNI_LUNGHI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+
+function vuoto(){return {imp:{nome:"",strutture:[],ultimaStr:"",oreSett:"",pausa:0,orari:JSON.parse(JSON.stringify(ORARI_BASE))},voci:[],aperta:null,ultimoBackup:null};}
+let S;
+function carica(){
+  try{ S = JSON.parse(localStorage.getItem(CHIAVE)) || vuoto(); }catch(e){ S = vuoto(); }
+  const b = vuoto();
+  S.imp = Object.assign(b.imp, S.imp||{}); const o=JSON.parse(JSON.stringify(ORARI_BASE)); Object.keys(o).forEach(k=>{if(S.imp.orari&&S.imp.orari[k])o[k]=S.imp.orari[k];}); S.imp.orari=o;
+  if(!Array.isArray(S.imp.strutture)) S.imp.strutture=[];
+  S.voci = Array.isArray(S.voci)?S.voci:[];
+}
+function salva(){
+  try{ localStorage.setItem(CHIAVE, JSON.stringify(S)); }catch(e){ avviso("Non riesco a salvare sul telefono: fai una copia di sicurezza."); }
+}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+// ---------- date ----------
+const due = n => String(n).padStart(2,"0");
+function iso(d){return d.getFullYear()+"-"+due(d.getMonth()+1)+"-"+due(d.getDate());}
+function daIso(s){const [y,m,g]=s.split("-").map(Number);return new Date(y,m-1,g);}
+function hhmm(d){return due(d.getHours())+":"+due(d.getMinutes());}
+function min(s){const [h,m]=s.split(":").map(Number);return h*60+m;}
+function fmtOre(m){ if(!m) return "0:00"; const s=m<0?"-":""; m=Math.abs(Math.round(m)); return s+Math.floor(m/60)+":"+due(m%60);}
+function fmtData(s){const d=daIso(s);return GIORNI[d.getDay()]+" "+d.getDate()+" "+MESI[d.getMonth()].slice(0,3);}
+function pasqua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),gi=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,gi);}
+const cacheFeste={};
+function festivo(s){
+  const d=daIso(s), y=d.getFullYear();
+  if(d.getDay()===0) return true;
+  if(!cacheFeste[y]){
+    const f=["01-01","01-06","04-25","05-01","06-02","08-15","11-01","12-08","12-25","12-26"].map(x=>y+"-"+x);
+    const p=pasqua(y); f.push(iso(p)); const pl=new Date(p); pl.setDate(pl.getDate()+1); f.push(iso(pl));
+    cacheFeste[y]=new Set(f);
+  }
+  return cacheFeste[y].has(s);
+}
+function lunedi(s){const d=daIso(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d);}
+
+// ---------- calcolo ore ----------
+// minuti lavorati di una voce; il turno che passa la mezzanotte si conta nel giorno in cui inizia
+function minutiVoce(v){
+  if(v.tipo==="PE") return Math.round((Number(v.orePerm)||0)*60);
+  if(v.tipo!=="L" && v.tipo!=="AL") return 0;
+  if(!v.inizio||!v.fine) return 0;
+  let a=min(v.inizio), b=min(v.fine); if(b<=a) b+=1440;
+  return Math.max(0,b-a-(Number(v.pausa)||0));
+}
+// minuti di notte (22-6) e minuti in giorno festivo, per i totali
+function dettaglio(v){
+  const r={notte:0,festa:0};
+  if(v.tipo!=="L"||!v.inizio||!v.fine) return r;
+  let a=min(v.inizio), b=min(v.fine); if(b<=a) b+=1440;
+  const d0=v.data, d1=iso(new Date(daIso(v.data).getTime()+86400000+3600000));
+  for(let t=a;t<b;t++){
+    const mm=t%1440; if(mm>=1320||mm<360) r.notte++;
+    if(festivo(t<1440?d0:d1)) r.festa++;
+  }
+  const lav=minutiVoce(v), tot=b-a; if(tot>0&&lav<tot){const k=lav/tot;r.notte=Math.round(r.notte*k);r.festa=Math.round(r.festa*k);}
+  return r;
+}
+function vociDel(prefisso){return S.voci.filter(v=>v.data.startsWith(prefisso)).sort((x,y)=>(x.data+(x.inizio||"")).localeCompare(y.data+(y.inizio||"")));}
+
+// ---------- interfaccia ----------
+const $=s=>document.querySelector(s);
+function avviso(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);}
+let vista="oggi", meseVisto=new Date(); meseVisto.setDate(1);
+let turnoScelto=(h=>h>=5&&h<17?"G":"N")(new Date().getHours());
+function riempiStrutture(sel,val){
+  sel.innerHTML=S.imp.strutture.map(x=>"<option>"+esc(x)+"</option>").join("")+(val&&!S.imp.strutture.includes(val)?"<option>"+esc(val)+"</option>":"");
+  if(val) sel.value=val; else if(S.imp.ultimaStr&&S.imp.strutture.includes(S.imp.ultimaStr)) sel.value=S.imp.ultimaStr;
+  sel.classList.toggle("nascosto",!sel.options.length);
+}
+
+function mostra(v){
+  vista=v;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  ["oggi","mese","imp"].forEach(x=>$("#v-"+x).classList.toggle("nascosto",x!==v));
+  disegna(); window.scrollTo(0,0);
+}
+function intestazione(){
+  $("#titolo").textContent = S.imp.nome ? "Le ore di "+S.imp.nome : "Le mie ore";
+  $("#sottotitolo").textContent = "Ore e giornate in RSA, di giorno e di notte";
+}
+function bottoniTurno(cont,scelto,cb){
+  cont.innerHTML="";
+  Object.keys(TURNI).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=TURNI[k];if(k===scelto)b.classList.add("on");b.onclick=()=>cb(k);cont.appendChild(b);});
+}
+function rigaVoce(v){
+  const div=document.createElement("div");div.className="voce";
+  const m=minutiVoce(v), det=dettaglio(v);
+  let x = v.tipo==="L"||v.tipo==="AL" ? (v.inizio||"")+" – "+(v.fine||"in corso") + (Number(v.pausa)?" · pausa "+v.pausa+"′":"") : (v.tipo==="PE"?"permesso":"");
+  if(v.str) x=esc(v.str)+(x?" · "+x:"");
+  let tags = v.tipo==="L" ? '<span class="tag '+(v.turno==="N"?"N":"")+'">'+(TURNI[v.turno]||"")+"</span>" : '<span class="tag ass">'+TIPI[v.tipo]+"</span>";
+  if(det.festa) tags+='<span class="tag F">festivo</span>';
+  div.innerHTML='<div><div class="d">'+fmtData(v.data)+tags+'</div><div class="x">'+x+(v.note?" · "+esc(v.note):"")+'</div></div><div class="o">'+(m?fmtOre(m):"")+"</div>";
+  div.onclick=()=>apriDialogo(v);
+  return div;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function disegnaOggi(){
+  const ora=new Date();
+  $("#oggiData").textContent=GIORNI_LUNGHI[ora.getDay()]+" "+ora.getDate()+" "+MESI[ora.getMonth()]+" "+ora.getFullYear();
+  $("#orologio").textContent=hhmm(ora);
+  const ap=S.aperta && S.voci.find(v=>v.id===S.aperta);
+  $("#bInizio").classList.toggle("nascosto",!!ap);
+  $("#bFine").classList.toggle("nascosto",!ap);
+  $("#sceltaTurno").classList.toggle("nascosto",!!ap);
+  if(ap) $("#oStruttura").classList.add("nascosto");
+  if(ap){
+    let a=min(ap.inizio), dAp=daIso(ap.data); const inizio=new Date(dAp.getFullYear(),dAp.getMonth(),dAp.getDate(),Math.floor(a/60),a%60);
+    const trasc=Math.max(0,Math.round((ora-inizio)/60000));
+    $("#statoTurno").innerHTML="Turno di <b>"+TURNI[ap.turno]+"</b>"+(ap.str?" a <b>"+esc(ap.str)+"</b>":"")+" iniziato "+(ap.data===iso(ora)?"":fmtData(ap.data)+" ")+"alle <b>"+ap.inizio+"</b> · in servizio da <b>"+fmtOre(trasc)+"</b>";
+  } else {
+    $("#statoTurno").textContent="Scegli giorno o notte"+(S.imp.strutture.length>1?" e la RSA":"")+", poi premi Inizio quando attacchi.";
+    bottoniTurno($("#sceltaTurno"),turnoScelto,k=>{turnoScelto=k;disegnaOggi();});
+    if(document.activeElement!==$("#oStruttura")) riempiStrutture($("#oStruttura"),$("#oStruttura").value);
+  }
+  const ieri=new Date(ora.getTime()-86400000);
+  const l=S.voci.filter(v=>v.data===iso(ora)||v.data===iso(ieri)).sort((x,y)=>(y.data+(y.inizio||"")).localeCompare(x.data+(x.inizio||"")));
+  const u=$("#ultime"); u.innerHTML="";
+  if(!l.length) u.innerHTML='<div class="muted">Ancora niente.</div>'; else l.forEach(v=>u.appendChild(rigaVoce(v)));
+  const lun=lunedi(iso(ora)); let tot=0; const d=daIso(lun);
+  for(let i=0;i<7;i++){const s=iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i));S.voci.filter(v=>v.data===s).forEach(v=>tot+=minutiVoce(v));}
+  const os=Number(S.imp.oreSett)||0;
+  $("#settOggi").innerHTML='<div class="big" style="font-size:34px">'+fmtOre(tot)+'</div><div class="centro muted">ore da lunedì '+daIso(lun).getDate()+" "+MESI[daIso(lun).getMonth()]+(os?" · contratto "+os+" h ("+(tot-os*60>=0?"+":"")+fmtOre(tot-os*60)+")":"")+"</div>";
+  // promemoria copia di sicurezza
+  const ab=$("#avvisoBackup"); const giorni=S.ultimoBackup?Math.floor((Date.now()-S.ultimoBackup)/86400000):null;
+  if(S.voci.length>=5 && (giorni===null||giorni>=30)){ab.classList.remove("nascosto");ab.innerHTML="💾 "+(giorni===null?"Non hai ancora salvato una copia delle ore.":"L'ultima copia è di "+giorni+" giorni fa.")+' <a href="#" id="lnkBk">Salvala adesso</a>.';$("#lnkBk").onclick=e=>{e.preventDefault();backup();};}
+  else ab.classList.add("nascosto");
+}
+
+function totaliMese(pref){
+  const t={min:0,turni:0,turniG:0,notti:0,minG:0,minN:0,minFesta:0,FE:new Set(),MA:new Set(),PE:0,RI:new Set(),giorni:new Set(),str:{}};
+  const pS=k=>t.str[k]||(t.str[k]={giorni:new Set(),turniG:0,notti:0,minG:0,minN:0,min:0});
+  vociDel(pref).forEach(v=>{
+    const m=minutiVoce(v);
+    if(v.tipo==="L"){t.min+=m;t.turni++;t.giorni.add(v.data);const d=dettaglio(v);t.minFesta+=d.festa;
+      const p=pS(v.str||"(RSA non scritta)");p.giorni.add(v.data);p.min+=m;
+      if(v.turno==="N"){t.notti++;t.minN+=m;p.notti++;p.minN+=m;}else{t.turniG++;t.minG+=m;p.turniG++;p.minG+=m;}}
+    else if(v.tipo==="AL"){t.min+=m;t.giorni.add(v.data);const p=pS(v.str||"(RSA non scritta)");p.giorni.add(v.data);p.min+=m;}
+    else if(v.tipo==="PE"){t.PE+=m;}
+    else t[v.tipo].add(v.data);
+  });
+  return t;
+}
+function disegnaMese(){
+  const y=meseVisto.getFullYear(), mo=meseVisto.getMonth(), pref=y+"-"+due(mo+1);
+  $("#meseNome").textContent=MESI[mo]+" "+y;
+  const t=totaliMese(pref);
+  $("#totali").innerHTML=[
+    [fmtOre(t.min),"ore lavorate in tutto"],[t.giorni.size,"giornate lavorate"],
+    [fmtOre(t.minG),"ore di giorno · "+t.turniG+" turni"],[fmtOre(t.minN),"ore di notte · "+t.notti+" notti"],
+    [fmtOre(t.minFesta),"ore di domenica e festivi"],
+    [t.FE.size,"giorni di ferie"],[t.MA.size,"giorni di malattia"],
+    [fmtOre(t.PE),"ore di permesso"]
+  ].map(a=>"<div><b>"+a[0]+"</b><span>"+a[1]+"</span></div>").join("");
+  const ks=Object.keys(t.str), ps=$("#perStruttura");
+  $("#cardStrutture").classList.toggle("nascosto",ks.length<2);
+  ps.innerHTML=ks.map(k=>{const p=t.str[k];return '<div class="voce"><div><div class="d">'+esc(k)+'</div><div class="x">'+p.giorni.size+" giornate · "+p.turniG+" turni di giorno ("+fmtOre(p.minG)+") · "+p.notti+" notti ("+fmtOre(p.minN)+')</div></div><div class="o">'+fmtOre(p.min)+"</div></div>";}).join("");
+  // calendario
+  const c=$("#calendario"); c.innerHTML="";
+  ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].forEach(g=>{const e=document.createElement("div");e.className="gs";e.textContent=g;c.appendChild(e);});
+  const primo=new Date(y,mo,1), vuoti=(primo.getDay()+6)%7, n=new Date(y,mo+1,0).getDate(), oggi=iso(new Date());
+  for(let i=0;i<vuoti;i++){const e=document.createElement("div");e.className="g vuoto";c.appendChild(e);}
+  for(let g=1;g<=n;g++){
+    const s=pref+"-"+due(g), vv=S.voci.filter(v=>v.data===s);
+    const e=document.createElement("div"); e.className="g"+(festivo(s)?" festa":"")+(s===oggi?" oggi":"");
+    let tot=0, sig=[]; vv.forEach(v=>{tot+=minutiVoce(v); sig.push(v.tipo==="L"?(v.turno||""):v.tipo);});
+    e.innerHTML='<div class="n">'+g+'</div>'+(tot?'<div class="h">'+fmtOre(tot)+'</div>':"")+'<div class="t">'+sig.join(" ")+"</div>";
+    e.onclick=()=>{ if(vv.length===1) apriDialogo(vv[0]); else if(vv.length>1){ mostraGiorno(s,vv);} else apriDialogo(null,s); };
+    c.appendChild(e);
+  }
+  // settimane
+  const st=$("#settimane"); st.innerHTML=""; const os=Number(S.imp.oreSett)||0;
+  let lun=daIso(lunedi(pref+"-01"));
+  while(lun<=new Date(y,mo,n)){
+    let tot=0; const dom=new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+6);
+    for(let i=0;i<7;i++){const s=iso(new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+i));S.voci.filter(v=>v.data===s).forEach(v=>tot+=minutiVoce(v));}
+    const r=document.createElement("div");r.className="sett";
+    r.innerHTML="<span>"+lun.getDate()+" "+MESI[lun.getMonth()].slice(0,3)+" – "+dom.getDate()+" "+MESI[dom.getMonth()].slice(0,3)+"</span><b>"+fmtOre(tot)+(os?' <span class="muted">('+(tot-os*60>=0?"+":"")+fmtOre(tot-os*60)+")</span>":"")+"</b>";
+    st.appendChild(r); lun=new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+7);
+  }
+  if(os) st.insertAdjacentHTML("beforeend",'<div class="muted" style="margin-top:6px">Tra parentesi: differenza rispetto alle '+os+' ore del contratto (la settimana intera, anche i giorni del mese accanto).</div>');
+  const el=$("#elenco"); el.innerHTML=""; const vv=vociDel(pref);
+  if(!vv.length) el.innerHTML='<div class="muted">Nessuna voce in questo mese.</div>'; else vv.forEach(v=>el.appendChild(rigaVoce(v)));
+}
+function mostraGiorno(s,vv){
+  const el=$("#elenco"); el.scrollIntoView({behavior:"smooth"});
+  avviso(fmtData(s)+": "+vv.length+" voci, toccane una qui sotto");
+}
+function disegnaImp(){
+  $("#iNome").value=S.imp.nome; $("#iStrutture").value=S.imp.strutture.join("\n"); $("#iOreSett").value=S.imp.oreSett; $("#iPausa").value=S.imp.pausa||"";
+  const o=$("#orariTurni"); o.innerHTML="";
+  Object.keys(TURNI).forEach(k=>{o.insertAdjacentHTML("beforeend",'<label>'+TURNI[k]+'</label><div class="riga2"><div><input type="time" data-t="'+k+'" data-i="0" value="'+S.imp.orari[k][0]+'"></div><div><input type="time" data-t="'+k+'" data-i="1" value="'+S.imp.orari[k][1]+'"></div></div>');});
+  $("#ultimoBackup").textContent=S.ultimoBackup?"Ultima copia: "+new Date(S.ultimoBackup).toLocaleDateString("it-IT"):"Nessuna copia salvata finora.";
+}
+function disegna(){intestazione(); if(vista==="oggi")disegnaOggi(); if(vista==="mese")disegnaMese(); if(vista==="imp")disegnaImp();}
+
+// ---------- timbratura ----------
+$("#bInizio").onclick=()=>{
+  const ora=new Date();
+  const str=$("#oStruttura").value||""; if(str) S.imp.ultimaStr=str;
+  const v={id:id(),data:iso(ora),tipo:"L",turno:turnoScelto,str,inizio:hhmm(ora),fine:"",pausa:Number(S.imp.pausa)||0,note:""};
+  S.voci.push(v); S.aperta=v.id; salva(); disegna(); avviso("Inizio segnato alle "+v.inizio);
+};
+$("#bFine").onclick=()=>{
+  const v=S.voci.find(x=>x.id===S.aperta); if(!v){S.aperta=null;salva();disegna();return;}
+  v.fine=hhmm(new Date()); S.aperta=null; salva(); disegna(); avviso("Fine alle "+v.fine+" · "+fmtOre(minutiVoce(v))+" ore");
+};
+
+// ---------- dialogo voce ----------
+let inModifica=null, turnoDlg="M";
+function aggiornaDlg(){
+  const t=$("#eTipo").value;
+  $("#bloccoTurno").classList.toggle("nascosto",t!=="L");
+  $("#bloccoStr").classList.toggle("nascosto",!(t==="L"||t==="AL")||!$("#eStruttura").options.length);
+  $("#bloccoOre").classList.toggle("nascosto",!(t==="L"||t==="AL"));
+  $("#bloccoOrePerm").classList.toggle("nascosto",t!=="PE");
+  bottoniTurno($("#eTurni"),turnoDlg,k=>{turnoDlg=k;const o=S.imp.orari[k];$("#eInizio").value=o[0];$("#eFine").value=o[1];aggiornaDlg();});
+  const v={tipo:t,inizio:$("#eInizio").value,fine:$("#eFine").value,pausa:$("#ePausa").value,orePerm:$("#eOrePerm").value};
+  $("#eOre").value=fmtOre(minutiVoce(v))+(v.inizio&&v.fine&&min(v.fine)<=min(v.inizio)?" (finisce il giorno dopo)":"");
+}
+function apriDialogo(v,data){
+  inModifica=v||null;
+  $("#dlgTit").textContent=v?"Correggi":"Aggiungi";
+  $("#eData").value=v?v.data:(data||iso(new Date()));
+  $("#eTipo").value=v?v.tipo:"L";
+  turnoDlg=v&&TURNI[v.turno]?v.turno:"G";
+  riempiStrutture($("#eStruttura"),v?v.str:"");
+  const o=S.imp.orari[turnoDlg];
+  $("#eInizio").value=v?(v.inizio||""):o[0]; $("#eFine").value=v?(v.fine||""):o[1];
+  $("#ePausa").value=v?(v.pausa||0):(Number(S.imp.pausa)||0);
+  $("#eOrePerm").value=v?(v.orePerm||""):"";
+  $("#eNote").value=v?(v.note||""):"";
+  $("#eElimina").classList.toggle("nascosto",!v);
+  aggiornaDlg(); $("#dlg").showModal();
+}
+["eTipo","eInizio","eFine","ePausa","eOrePerm"].forEach(i=>$("#"+i).addEventListener("input",aggiornaDlg));
+$("#eTipo").addEventListener("change",aggiornaDlg);
+$("#eAnnulla").onclick=()=>$("#dlg").close();
+$("#eSalva").onclick=()=>{
+  const t=$("#eTipo").value, data=$("#eData").value;
+  if(!data){avviso("Manca il giorno");return;}
+  if((t==="L"||t==="AL") && !$("#eInizio").value){avviso("Manca l'entrata");return;}
+  const v=inModifica||{id:id()};
+  const str=(t==="L"||t==="AL")?($("#eStruttura").value||""):""; if(str) S.imp.ultimaStr=str;
+  Object.assign(v,{data,tipo:t,turno:t==="L"?turnoDlg:"",str,inizio:(t==="L"||t==="AL")?$("#eInizio").value:"",fine:(t==="L"||t==="AL")?$("#eFine").value:"",
+    pausa:(t==="L"||t==="AL")?(Number($("#ePausa").value)||0):0,orePerm:t==="PE"?(Number($("#eOrePerm").value)||0):0,note:$("#eNote").value.trim()});
+  if(!inModifica) S.voci.push(v);
+  if(S.aperta===v.id && v.fine) S.aperta=null;
+  salva(); $("#dlg").close(); disegna(); avviso("Salvato");
+};
+$("#eElimina").onclick=()=>{
+  if(!inModifica||!confirm("Elimino questa voce?")) return;
+  S.voci=S.voci.filter(x=>x.id!==inModifica.id); if(S.aperta===inModifica.id) S.aperta=null;
+  salva(); $("#dlg").close(); disegna(); avviso("Eliminata");
+};
+$("#bNuova").onclick=()=>apriDialogo(null);
+
+// ---------- mese: navigazione e uscite ----------
+$("#mPrec").onclick=()=>{meseVisto.setMonth(meseVisto.getMonth()-1);disegnaMese();};
+$("#mSucc").onclick=()=>{meseVisto.setMonth(meseVisto.getMonth()+1);disegnaMese();};
+function testoMese(){
+  const y=meseVisto.getFullYear(), mo=meseVisto.getMonth(), pref=y+"-"+due(mo+1), t=totaliMese(pref);
+  let r="Ore di "+(S.imp.nome||"")+" – "+MESI[mo]+" "+y+"\n\n";
+  r+="Ore lavorate in tutto: "+fmtOre(t.min)+"\nGiornate lavorate: "+t.giorni.size+"\nDi giorno: "+t.turniG+" turni, "+fmtOre(t.minG)+" ore\nDi notte: "+t.notti+" notti, "+fmtOre(t.minN)+" ore\nOre di domenica e festivi: "+fmtOre(t.minFesta)+"\n";
+  const ks=Object.keys(t.str); if(ks.length>1){r+="\nPer RSA:\n";ks.forEach(k=>{const p=t.str[k];r+="- "+k+": "+p.giorni.size+" giornate, "+fmtOre(p.min)+" ore (giorno "+fmtOre(p.minG)+", notte "+fmtOre(p.minN)+", "+p.notti+" notti)\n";});}
+  if(t.FE.size) r+="Ferie: "+t.FE.size+" giorni\n"; if(t.MA.size) r+="Malattia: "+t.MA.size+" giorni\n"; if(t.PE) r+="Permessi: "+fmtOre(t.PE)+" ore\n";
+  r+="\nGiorno per giorno:\n";
+  vociDel(pref).forEach(v=>{const m=minutiVoce(v);r+=fmtData(v.data)+"  "+(v.tipo==="L"?TURNI[v.turno]+" "+v.inizio+"-"+(v.fine||"?"):TIPI[v.tipo])+(v.str?"  "+v.str:"")+(m?"  "+fmtOre(m):"")+(v.note?"  ("+v.note+")":"")+"\n";});
+  return r;
+}
+$("#bCondividi").onclick=async()=>{
+  const t=testoMese();
+  if(navigator.share){try{await navigator.share({title:"Le mie ore",text:t});return;}catch(e){if(e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(t);avviso("Riepilogo copiato: incollalo dove vuoi");}catch(e){location.href="https://wa.me/?text="+encodeURIComponent(t);}
+};
+function scarica(nome,testo,tipo){
+  const b=new Blob([testo],{type:tipo}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=nome; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+$("#bCsv").onclick=()=>{
+  const y=meseVisto.getFullYear(), mo=meseVisto.getMonth(), pref=y+"-"+due(mo+1);
+  const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+  let r=["Giorno","Data","Cosa","Turno","RSA","Entrata","Uscita","Pausa min","Ore","Ore festive","Note"].map(q).join(";")+"\r\n";
+  vociDel(pref).forEach(v=>{const d=dettaglio(v);r+=[GIORNI_LUNGHI[daIso(v.data).getDay()],daIso(v.data).toLocaleDateString("it-IT"),TIPI[v.tipo],TURNI[v.turno]||"",v.str||"",v.inizio,v.fine,v.pausa||"",(minutiVoce(v)/60).toFixed(2).replace(".",","),(d.festa/60).toFixed(2).replace(".",","),v.note].map(q).join(";")+"\r\n";});
+  scarica("ore_"+pref+".csv","﻿"+r,"text/csv;charset=utf-8"); avviso("Foglio scaricato");
+};
+$("#bStampa").onclick=()=>{
+  const w=window.open("","_blank"); if(!w){avviso("Il telefono ha bloccato la finestra");return;}
+  const righe=testoMese().split("\n").map(esc).join("<br>");
+  w.document.write('<html><head><meta charset="utf-8"><title>Ore</title><style>body{font-family:sans-serif;padding:20px;font-size:14px}</style></head><body>'+righe+'<script>setTimeout(()=>print(),300)<\/script></body></html>'); w.document.close();
+};
+
+// ---------- impostazioni ----------
+$("#bSalvaImp").onclick=()=>{
+  S.imp.nome=$("#iNome").value.trim(); S.imp.strutture=[...new Set($("#iStrutture").value.split("\n").map(x=>x.trim()).filter(Boolean))]; S.imp.oreSett=$("#iOreSett").value; S.imp.pausa=Number($("#iPausa").value)||0;
+  salva(); disegna(); avviso("Salvato");
+};
+$("#bSalvaTurni").onclick=()=>{
+  document.querySelectorAll("#orariTurni input").forEach(i=>{if(i.value)S.imp.orari[i.dataset.t][Number(i.dataset.i)]=i.value;});
+  salva(); avviso("Orari salvati");
+};
+function backup(){
+  S.ultimoBackup=Date.now(); salva();
+  scarica("copia_ore_"+iso(new Date())+".json",JSON.stringify(S,null,1),"application/json"); disegna(); avviso("Copia salvata nei Download");
+}
+$("#bBackup").onclick=backup;
+$("#bRipristina").onclick=()=>$("#fileRipr").click();
+$("#fileRipr").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result); if(!Array.isArray(d.voci)) throw 0;
+      if(!confirm("Ricarico la copia con "+d.voci.length+" voci? Le ore di adesso su questo telefono vengono sostituite.")) return;
+      S=d; salva(); carica(); disegna(); avviso("Copia ricaricata");}catch(x){avviso("Questo file non è una copia delle ore");}};
+  r.readAsText(f); e.target.value="";
+};
+let eventoInstalla=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();eventoInstalla=e;$("#bInstalla").classList.remove("nascosto");});
+$("#bInstalla").onclick=async()=>{if(!eventoInstalla)return;eventoInstalla.prompt();await eventoInstalla.userChoice;eventoInstalla=null;$("#bInstalla").classList.add("nascosto");};
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>mostra(b.dataset.v));
+
+// ---------- avvio ----------
+carica(); disegna();
+setInterval(()=>{if(vista==="oggi"&&!$("#dlg").open)disegnaOggi();},20000);
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!S.imp.nome) setTimeout(()=>{mostra("imp");avviso("Prima scrivi il tuo nome e salva");},300);
+</script>
+</body>
+</html>
